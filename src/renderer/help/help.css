@@ -1,0 +1,61 @@
+/* Help window: light console look. Palette mirrors dashboard-theme.css. */
+:root {
+  --bg: #f3f3f3;
+  --fg: #1a1a1a;
+  --border: #c8c8c8;
+  --muted: #555;
+  --link: #0b5cad;
+  --console-bad: #b3261e;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.help {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px 24px 32px;
+}
+h1 {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+h2 {
+  font-size: 15px;
+  margin: 20px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border);
+}
+.version,
+.note {
+  color: var(--muted);
+}
+.note {
+  font-size: 12px;
+}
+code {
+  font-family: Consolas, "Courier New", monospace;
+  background: #e6e6e6;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+ol,
+ul {
+  padding-left: 22px;
+}
+li {
+  margin: 3px 0;
+}
+a {
+  color: var(--link);
+}
+.red {
+  color: var(--console-bad);
+  font-weight: 600;
+}

@@ -1,0 +1,13 @@
+# Tests only. Bitbucket's free build minutes are Linux-only, so the Windows
+# portable exe is not built here (see .github/workflows/ci.yml).
+image: node:lts
+
+pipelines:
+  default:
+    - step:
+        name: Test
+        caches:
+          - node
+        script:
+          - npm ci
+          - npm test

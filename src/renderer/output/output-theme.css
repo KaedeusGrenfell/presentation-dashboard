@@ -1,0 +1,24 @@
+/* Dark palette for the output (multiview) window (§4.3) — the v0.3.0 look,
+ * preserved exactly. The output window stays clipped/non-scrolling, so the
+ * html,body { overflow: hidden } rule lives HERE only (NIT-2). */
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --border: #444;
+  --border-soft: #666;
+  --muted: #aaa;
+  --muted-2: #999;
+  --footer: #888;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  overflow: hidden;
+}

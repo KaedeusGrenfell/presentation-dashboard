@@ -1,0 +1,110 @@
+/* Fullscreen multiview grid. Dark bg / white text (palette tokens come from
+ * output-theme.css). cols/rows and the per-tile base font (--tile-font) are set
+ * as CSS custom properties from output.js. Rows are sized relative to the tile
+ * base font so the full readout scales together (§4.5.3). */
+
+.multiview {
+  display: grid;
+  width: 100vw;
+  height: 100vh;
+  grid-template-columns: repeat(var(--cols, 1), 1fr);
+  grid-template-rows: repeat(var(--rows, 1), 1fr);
+  gap: 0;
+  background: var(--bg, #000);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  border: 1px solid var(--border, #444);
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 2vmin;
+  text-align: left;
+  /* The base font every row scales from. */
+  font-size: var(--tile-font, 2vmin);
+  color: var(--fg, #fff);
+}
+
+.tile .tile-name {
+  font-size: 0.9em;
+  font-weight: bold;
+  color: var(--fg, #fff);
+  word-break: break-word;
+}
+.tile .tile-head {
+  margin-bottom: 0.5em;
+  border-bottom: 1px solid var(--border-soft, #666);
+  padding-bottom: 0.2em;
+  min-width: 0;
+}
+/* v0.5.2 filename line; FILE_FONT_EM / FILE_FONT_MIN_PX / FILE_LINE_HEIGHT in
+ * format.js mirror these values. */
+.tile .tile-file {
+  margin-top: 0;
+  font-size: max(0.7em, 9px);
+  line-height: 1.25;
+  color: var(--muted, #aaa);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.tile .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6em;
+  font-size: 1em;
+  line-height: 1.3;
+  /* Allow the single-line ellipsis below to actually clip inside a flex item. */
+  min-width: 0;
+}
+
+.tile .row .label {
+  color: var(--muted, #aaa);
+}
+
+.tile .row .value {
+  color: var(--fg, #fff);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Graceful degradation (§9.1 safety net): a single over-long row truncates
+ * inside the tile border instead of spilling out past it. */
+.tile .row .value,
+.tile .row .label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Time-Remaining red at <=30s through pause until stop (change 4). Reuses the
+ * existing bad-status red token; does NOT touch .status-* rules. */
+.tile .row .value.critical {
+  color: var(--status-bad, #ff4444);
+}
+
+/* The countdown / timer row: prominent but proportionate — one row among the
+ * full readout, not a dominating hero. */
+.tile .row.lead-row {
+  font-size: 1.6em;
+  font-weight: bold;
+}
+
+.tile.unavailable .row .value {
+  color: var(--muted, #aaa);
+  font-style: italic;
+}
+
+.empty-note {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted, #aaa);
+  font-size: 4vmin;
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none';" />
+  <title>Presentation Dashboard</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="dashboard-theme.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+
+<body>
+  <div class="dashboard">
+
+    <div class="header">
+      <div class="title">PRESENTATION DASHBOARD</div>
+
+      <div class="header-right">
+        <div class="timeblock">
+          <div id="timerBlock" class="timeitem hidden">
+            <div class="timeitem-label">TIMER</div>
+            <div id="timerValue" class="timeitem-value">--:--:--</div>
+          </div>
+          <div class="timeitem">
+            <div class="timeitem-label">TIME OF DAY</div>
+            <div id="tod" class="timeitem-value">--:--:--</div>
+          </div>
+        </div>
+
+        <span id="connectionStatus">● Connecting...</span>
+
+        <button id="setupBtn" type="button">⚙ Setup</button>
+      </div>
+    </div>
+
+    <div class="console-body">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Monitored Instances</h2>
+          <span class="panel-hint">Tick “show on output” to send an instance to the multiview.</span>
+        </div>
+        <div id="instancesPanel" class="instances-panel"></div>
+      </div>
+
+      <div class="output-controls">
+        <div class="mode-row">
+          <span class="mode-label">Output display mode:</span>
+          <button id="modeFullscreenBtn" type="button">Fullscreen</button>
+          <button id="modeWindowedBtn" type="button">Windowed</button>
+          <span id="modeNote" class="inline-note hidden"></span>
+        </div>
+        <div class="output-row">
+          <button id="openOutputBtn" type="button">Open Output</button>
+          <button id="closeOutputBtn" type="button">Close Output</button>
+          <span id="outputNote" class="inline-note hidden"></span>
+        </div>
+        <span id="persistNote" class="inline-note hidden">Settings could not be saved to disk; kept for this session only.</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Presentation Dashboard | Companion Monitoring | version 0.5.5</span>
+      <span id="outputTarget" class="output-target-label">Output → (none)</span>
+    </div>
+  </div>
+
+  <!-- Setup / configuration modal -->
+  <div id="setupModal" class="modal">
+    <div class="modal-content">
+      <h2>Dashboard Setup</h2>
+
+      <label for="cfgCompanionHost">Companion Host (IP:port, default port 8000)</label>
+      <div class="section-row">
+        <input id="cfgCompanionHost" class="grow" type="text" placeholder="192.168.1.50:8000" />
+        <button id="connectBtn" type="button">Connect</button>
+      </div>
+      <span id="connectNote" class="inline-note hidden"></span>
+
+      <h3>Monitored Cards</h3>
+      <div class="section-row">
+        <select id="addConnectionSelect" class="grow"></select>
+        <input id="addCardTitle" class="grow" type="text" placeholder="Optional label (e.g. MAIN PPT)" maxlength="60" />
+        <button id="addCardBtn" type="button">Add Card</button>
+      </div>
+      <div id="cardList" class="list-box"></div>
+
+      <h3>Fullscreen Output Display</h3>
+      <p class="label">Pick the monitor to use when output is in Fullscreen mode:</p>
+      <div class="section-row">
+        <select id="displaySelect" class="grow"></select>
+        <button id="refreshDisplaysBtn" type="button">Refresh</button>
+      </div>
+      <span id="setupPersistNote" class="inline-note hidden">Settings could not be saved to disk; kept for this session only.</span>
+
+      <div class="modal-actions">
+        <button id="closeSetupBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/format.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

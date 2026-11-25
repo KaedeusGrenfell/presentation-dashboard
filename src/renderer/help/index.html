@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none';" />
+  <title>Presentation Dashboard Help</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="help.css" />
+</head>
+<body>
+  <main class="help">
+    <h1>Presentation Dashboard: Quick Start</h1>
+    <p class="version">Version <span id="version">unknown</span></p>
+
+    <h2>What this app is</h2>
+    <p>Presentation Dashboard monitors Bitfocus Companion sources during live events. It polls Companion once per second and shows presentation, timer and video-playback state for each monitored machine. It is read-only: it never writes to Companion or presses buttons.</p>
+    <p>It has two windows. The <strong>Console</strong> (light) is for setup and control. The <strong>Output</strong> (dark) shows the per-card readout in a grid of up to 6 tiles, for a second monitor or a normal window.</p>
+
+    <h2>Getting connected</h2>
+    <ol>
+      <li>Click <strong>Setup</strong>.</li>
+      <li>Enter the Companion host as <code>IP:port</code> (the port defaults to 8000) and click <strong>Connect</strong>.</li>
+      <li>The status turns green when the connection list loads and red if the host is unreachable. The host is saved and reconnected on the next launch.</li>
+    </ol>
+    <p>Companion must be running and reachable from this machine. The app uses plain HTTP with no login, so use a trusted network.</p>
+
+    <h2>Adding cards</h2>
+    <ol>
+      <li>Pick an enabled connection from the dropdown.</li>
+      <li>Optionally type a label, for example "Stage left laptop". If it is blank, the connection's label is shown.</li>
+      <li>Click <strong>Add Card</strong>. Add as many as you need.</li>
+    </ol>
+    <p>Later you can rename cards (<strong>Rename</strong>), change their order, or remove them (<strong>Remove</strong>). Each card appears in the console's Monitored Instances panel with an online dot.</p>
+
+    <h2>Show on output</h2>
+    <p>Tick <strong>show on output</strong> for each card you want on the output window. The grid scales to the count: 1 fills the screen, 2 sit side by side, 3 or 4 form a 2x2 grid, and 5 or 6 form a 3x2 grid.</p>
+
+    <h2>The Output window</h2>
+    <ul>
+      <li>Choose <strong>Fullscreen</strong> or <strong>Windowed</strong>, then click <strong>Open Output</strong>. Use <strong>Close Output</strong> to close it. A windowed output is resizable and its size and position are remembered.</li>
+      <li>With only one display, the output does not open by itself at launch. Only the console appears until you click <strong>Open Output</strong>, which opens it windowed.</li>
+      <li>In Setup, choose the display for the fullscreen output. Your choice is remembered. With two or more displays, the output is restored at launch. If an external display is connected and you have not chosen one, the output opens on the first external display.</li>
+      <li>Press <strong>Esc</strong> on a fullscreen output to drop back to windowed and bring the console forward.</li>
+      <li>With only one display, a fullscreen request becomes windowed, so the output cannot cover the console.</li>
+      <li>Closing the console quits the app and closes the output and Help windows. Closing only the output or only this Help window does not quit the app.</li>
+    </ul>
+
+    <h2>What the cards show</h2>
+    <p>Each card has a large lead value, usually the time remaining, with supporting rows such as slide, media state and cue. OSCPoint cards also show the open presentation's filename under the card label.</p>
+    <p>The lead time-remaining value turns <span class="red">red at 30 seconds or less</span>. The StageTimer lead value is a plain timer and is not coloured.</p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>A card shows a generic view.</strong> The module id Companion reports for that connection differs from the one the app expects. Check the module id in Companion.</li>
+      <li><strong>The filename line is blank.</strong> It is hidden when the variable is empty, for example when that machine has no presentation open.</li>
+      <li><strong>"Only one display detected".</strong> Check that Windows is set to Extend rather than Duplicate (Win+P, then Extend).</li>
+      <li><strong>The output window does not appear at launch.</strong> With a single display this is intended. Click <strong>Open Output</strong>.</li>
+      <li><strong>PowerPoint on the same machine.</strong> A PowerPoint slideshow can take over the second display. On a machine that is presenting, use the windowed output, or run the dashboard on a different machine.</li>
+    </ul>
+
+    <h2>Where settings are stored</h2>
+    <p>Settings are saved as <code>config.json</code> in the app's user data folder (on Windows, under <code>%APPDATA%</code>). They hold the Companion host, cards and order, output selection, output display and window sizes.</p>
+
+    <h2>More help</h2>
+    <p>
+      <a href="https://github.com/KaedeusGrenfell/presentation-dashboard#readme">README on GitHub</a>
+      |
+      <a href="https://github.com/KaedeusGrenfell/presentation-dashboard/issues">Report an issue</a>
+      |
+      <a href="https://github.com/KaedeusGrenfell/presentation-dashboard">Project repository</a>
+    </p>
+    <p class="note">These links open in your default browser and need an internet connection. This guide does not.</p>
+  </main>
+  <script src="help.js"></script>
+</body>
+</html>

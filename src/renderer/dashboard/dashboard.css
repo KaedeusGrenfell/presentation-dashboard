@@ -1,0 +1,318 @@
+/* Control-console styles (v0.4.0). Light Windows theme: relies on default OS
+ * form-control rendering (no dark button/select/input/modal boxes). The main
+ * window is a setup/status console — the per-card readout lives in the output
+ * window, so the old .cards/.card/.data-row/.value rules are gone. */
+
+.dashboard {
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 20px;
+}
+
+.header {
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.timeblock {
+  display: flex;
+  gap: 40px;
+}
+
+.timeitem {
+  text-align: center;
+}
+
+.timeitem-label {
+  font-size: 14px;
+  color: var(--muted-2);
+  letter-spacing: 1px;
+}
+
+.timeitem-value {
+  font-size: 30px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- console body ------------------------------------------------------- */
+.console-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0; /* allow the panel to shrink and its inner list to scroll */
+}
+
+.panel {
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.panel-hint {
+  font-size: 13px;
+  color: var(--muted-2);
+}
+
+/* The monitored-instances list scrolls so long lists stay reachable (NIT-2). */
+.instances-panel {
+  overflow: auto;
+  padding: 8px 16px;
+}
+
+.instance-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.instance-row:last-child {
+  border-bottom: none;
+}
+
+.instance-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.instance-label {
+  font-size: 14px;
+  color: var(--muted-2);
+  flex: 1;
+}
+
+.show-toggle {
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.panel-empty {
+  color: var(--muted-2);
+  font-style: italic;
+  padding: 8px 0;
+}
+
+/* Online dot (FR-41): green when the instance is live, grey otherwise. */
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.dot.online {
+  background: var(--console-good);
+}
+
+.dot.offline {
+  background: #b0b0b0;
+}
+
+/* ---- output controls ---------------------------------------------------- */
+.output-controls {
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mode-row,
+.output-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mode-label {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* The active mode button gets a subtle highlight; everything else stays the
+ * default OS control look. */
+button.active {
+  font-weight: bold;
+  outline: 2px solid var(--status-good);
+  outline-offset: -2px;
+}
+
+/* ---- footer ------------------------------------------------------------- */
+.footer {
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  font-size: 15px;
+  color: var(--footer);
+}
+
+.output-target-label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Connection status pill. */
+#connectionStatus {
+  font-size: 15px;
+  color: var(--console-warning);
+  white-space: pre-line;
+  text-align: center;
+}
+#connectionStatus.status-good {
+  color: var(--console-good);
+}
+#connectionStatus.status-bad {
+  color: var(--console-bad);
+}
+
+.label {
+  color: var(--muted);
+}
+
+/* Modal (shown/hidden via the .is-open class from JS, not inline style).
+ * Light surface; relies on default form-control rendering inside. */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.modal.is-open {
+  display: flex;
+}
+
+.modal-content {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+  width: 560px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+}
+
+.modal-content label {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.modal-content select,
+.modal-content input {
+  width: 100%;
+  margin-top: 6px;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+}
+
+.modal-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.section-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.section-row .grow,
+.header-right .grow {
+  flex: 1;
+}
+
+.list-box {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  padding: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.list-item .grow {
+  flex: 1;
+}
+
+.card-remove {
+  color: var(--console-bad);
+}
+
+.inline-note {
+  color: var(--console-warning); /* readable warning tone on the light console */
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+.hidden {
+  display: none;
+}

@@ -1,0 +1,22 @@
+/* Shared, theme-neutral tokens used by BOTH windows (§4.3).
+ * Only the font stack and the status colours live here — they read the same
+ * on light and dark, and must never drift between windows. The per-window
+ * palette (bg/fg/border/muted/...) lives in each window's own theme sheet. */
+:root {
+  --font: "Segoe UI", Arial, sans-serif;
+  --status-good: #00ff66;
+  --status-warning: #ffaa00;
+  --status-bad: #ff4444;
+}
+
+.status-good {
+  color: var(--status-good);
+}
+
+.status-warning {
+  color: var(--status-warning);
+}
+
+.status-bad {
+  color: var(--status-bad);
+}
