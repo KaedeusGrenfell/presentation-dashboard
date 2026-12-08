@@ -6,13 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Automatic ad-hoc signing step on macOS builds (`scripts/after-pack.js`, run by electron-builder `afterPack`), so no manual `codesign` step is needed.
+### Changed
+- README documents the macOS build, the Intel-tested status and the Gatekeeper workaround.
+## [0.5.5] - 2026-11-24
+### Added
+- Help menu: a Quick Start Guide window that works offline, plus links to the GitHub repository, the README and the issue tracker (opened in the default browser), and an About dialog. The File, Edit, View and Window menus are unchanged.
 ### Changed
 - On a machine with a single display, the output window no longer opens automatically at launch, even if it was open last time. Only the console appears, with a note to click **Open Output**. Machines with two or more displays restore the output as before.
 - Closing the console now quits the app and closes the Output and Help windows, on all platforms including macOS. Closing only the Output or Help window does not quit the app.
 
-## [0.5.5] - 2026-11-24
-### Added
-- Help menu: a Quick Start Guide window that works offline, plus links to the GitHub repository, the README and the issue tracker (opened in the default browser), and an About dialog. The File, Edit, View and Window menus are unchanged.
 ### Fixed
 - Console: darker connection status colours for readability on the light background.
 

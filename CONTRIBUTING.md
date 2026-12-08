@@ -67,7 +67,8 @@ from people who run them are especially welcome:
 - QLab (`figure53-qlab-advance`), Mitti (`imimot-mitti`) and Millumin
   (`anomes-millumin`): module ids and variable names came from module docs and
   manifests.
-- The macOS build (`npm run dist:mac`), which is configured but untested.
+- The Apple Silicon (arm64) macOS build (`npm run dist:mac`). The Intel build
+  has been tested; the arm64 build has not yet been run on real hardware.
 
 Unit tests use a mock Companion, so a passing `npm test` does not confirm any of
 the above.

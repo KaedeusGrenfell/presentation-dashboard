@@ -9,7 +9,8 @@ Nothing here is a promise. See [CHANGELOG.md](../CHANGELOG.md) for what has ship
   module documentation and manifests, not from a live install. Reports of
   mismatches are welcome (see [CONTRIBUTING.md](../CONTRIBUTING.md)). The
   variable lists used are in [CompanionModule-variables.md](CompanionModule-variables.md).
-- The macOS build is configured but has never been built or run.
+- The macOS Intel build has been tested. The Apple Silicon build has not yet
+  been run on real hardware.
 - The CI workflows (including the Windows build job) have not been run yet.
 
 ## Possible features

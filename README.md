@@ -4,7 +4,7 @@ A desktop app for monitoring [Bitfocus Companion](https://bitfocus.io/companion)
 
 The app is **read-only**. It never writes values back to Companion or presses buttons.
 
-> **Status:** version 0.5.5, pre-1.0. The Windows portable build is used and tested. See [Tested and untested](#tested-and-untested).
+> **Status:** version 0.5.5, pre-1.0. The Windows portable build is used and tested, and the Intel macOS build has been tested. The Apple Silicon build has not yet been run on real hardware. See [Tested and untested](#tested-and-untested).
 
 ## Screenshots
 
@@ -53,8 +53,35 @@ Other timer modules should work if their id contains `stagetimer`, but they have
 
 - **Tested live:** OSCPoint (slide, media and state variables, and the presentation filename variable `presentationName`), StageTimer2, and Time of Day.
 - **Not verified live:** QLab, Mitti and Millumin. Their module ids and variable names come from module documentation and manifests ([docs/CompanionModule-variables.md](docs/CompanionModule-variables.md)). They are covered by unit tests against a mock Companion only.
-- **Untested:** the macOS build.
+- **macOS Intel:** built and tested on macOS 12.7.6. It installs by dragging to Applications, launches, finds a Companion instance and the cards work.
+- **macOS Apple Silicon (arm64):** built and ad-hoc signed, but **not yet verified on real Apple Silicon hardware**.
 - The CI workflows in this repository have not been run yet.
+
+## Install the latest release
+
+You do not need to build anything to use the app. Download the installer for your computer from the
+[Releases page](https://github.com/KaedeusGrenfell/presentation-dashboard/releases/latest), under **Assets**.
+
+| Your computer | Download | Notes |
+| ------------- | -------- | ----- |
+| Windows | `Presentation-Dashboard-<version>-portable.exe` | Nothing to install. Double-click to run. No admin rights are needed. |
+| Mac with an Intel chip | `Presentation Dashboard-<version>.dmg` | Open it and drag the app into Applications. |
+| Mac with Apple silicon (M1 or later) | `Presentation Dashboard-<version>-arm64.dmg` | Not yet tested on Apple silicon hardware. The Intel DMG also works, through Rosetta. |
+
+GitHub may show spaces in file names as dots. To see which Mac you have, choose **About This Mac** from the Apple menu.
+
+**First run.** The apps are not signed with a code-signing certificate, so Windows and macOS show a warning the first time.
+
+- **Windows:** if SmartScreen says "Windows protected your PC", choose **More info**, then **Run anyway**.
+- **macOS:** the first launch is blocked. After dragging the app into Applications, open Terminal and run:
+
+  ```
+  xattr -dr com.apple.quarantine "/Applications/Presentation Dashboard.app"
+  ```
+
+  On Apple silicon, if the app still says it is damaged, also run `codesign --force --deep -s - "/Applications/Presentation Dashboard.app"`. See [macOS](#macos) for details.
+
+The app also needs [Bitfocus Companion](https://bitfocus.io/companion) running and reachable on your network. See [What it works with](#what-it-works-with). To check a download, GitHub shows a SHA256 checksum beside each file.
 
 ## Install and run from source
 
@@ -96,7 +123,47 @@ Neither needs a change to `package.json`.
 
 ### macOS
 
-`npm run dist:mac` is configured (dmg and zip) but **scaffolded and untested**.
+`npm run dist:mac` builds a DMG and a zip for each chip. The Intel build has been tested on macOS 12.7.6: it installs by dragging the app to Applications, launches, finds Companion and the cards work. The Apple Silicon (arm64) build is built and ad-hoc signed, but **has not yet been run on real Apple Silicon hardware**. This section will be updated once it has.
+
+**First launch.** The builds are not signed with a Developer ID and are not notarised, so macOS blocks the first launch. After copying the app to Applications, run:
+
+```
+xattr -dr com.apple.quarantine "/Applications/Presentation Dashboard.app"
+```
+
+On Apple Silicon the build ad-hoc signs the app automatically. If the app still reports as damaged, run this as a fallback:
+
+```
+codesign --force --deep -s - "/Applications/Presentation Dashboard.app"
+```
+
+Apple Silicon users can also use the Intel build, which runs under Rosetta.
+
+**Building on a Mac.** You need:
+
+- Node.js LTS. Node 22 is the safe choice on macOS 12; newer Node lines may need macOS 13.5 or later (check nodejs.org).
+- Git, which comes with the Xcode Command Line Tools (`xcode-select --install`).
+
+Homebrew and Python are not needed. Then:
+
+```
+npm install
+npm run dist:mac -- --x64 --arm64
+```
+
+Use `--x64` or `--arm64` alone to build one chip only. The output is in `dist/`: a DMG and a zip per chip. The `.blockmap` files and `latest-mac.yml` are for auto-update, which this app does not have, and can be ignored.
+
+The build runs `scripts/after-pack.js`, which ad-hoc signs each `.app` (`codesign --force --deep -s -`) and checks it with `codesign --verify --deep --strict`. No manual `codesign` or `--prepackaged` step is needed. The step is skipped on non-macOS hosts and when a real signing identity is configured (`CSC_LINK`, `CSC_NAME` or `mac.identity`). To check a result:
+
+```
+codesign --verify --deep --strict "dist/mac-arm64/Presentation Dashboard.app" && echo OK
+```
+
+Notes:
+
+- A DMG cannot be built on Linux.
+- Building the Apple Silicon version on an Intel Mac works, but it cannot be run there.
+- If you re-zip a signed app, use `ditto -c -k --keepParent "Presentation Dashboard.app" "Presentation Dashboard.zip"`, not Finder or `zip`, which can break the signature.
 
 ### Makefile
 
@@ -107,7 +174,7 @@ The Makefile wraps the npm scripts. `make` is usually not installed on Windows, 
 | `make install`             | `npm install`              | Install dependencies                                    |
 | `make start` / `make dev`  | `npm start`                | Launch the app                                          |
 | `make dist` / `make build` | `npm run dist:win`         | Build the Windows portable exe                          |
-| `make mac`                 | `npm run dist:mac`         | macOS build (untested)                                  |
+| `make mac`                 | `npm run dist:mac`         | macOS build (Intel tested, Apple Silicon not yet)       |
 | `make test`                | `npm test`                 | Run the tests                                           |
 | `make clean`               | `rm -rf node_modules dist` | Remove dependencies and build output (POSIX shell only) |
 
@@ -193,7 +260,7 @@ The app is pre-1.0 and under active change. Ideas that have come up, none of the
 - Live verification of QLab, Mitti and Millumin.
 - Filename lines for other modules (the card descriptor has a generic `fileVariable` setting, currently used only by OSCPoint).
 - PVP support, if the official module gains variables or a third-party variables module is adopted ([ArcFlood/Bitfocus-Companion-PVP-Variables-Module](https://github.com/ArcFlood/Bitfocus-Companion-PVP-Variables-Module)).
-- A verified macOS build.
+- Verifying the macOS Apple Silicon build on real hardware.
 
 See [CHANGELOG.md](CHANGELOG.md) for release history and [docs/ROADMAP.md](docs/ROADMAP.md) for ideas and known gaps.
 
